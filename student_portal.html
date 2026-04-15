@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Support System</title>
+    <link rel="stylesheet" href="/design.css">
+</head>
+<body>
+
+<div class="navbar">Fixflow - Smart Issue Manager</div>
+<div class="card">
+    <h2>Raise an Issue</h2>
+
+    <form action="/submit" method="POST">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="roll" placeholder="Roll Number" required>
+        <input type="text" name="dept" placeholder="Department" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="complaint" placeholder="Describe your issue..." required></textarea>
+
+        <button>Submit</button>
+    </form>
+
+    <br>
+    <a href="/entry">Admin Access</a>
+</div>
+
+<footer>Developed by Princess Baghel 💻</footer>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Control Room</title>
+    <link rel="stylesheet" href="/design.css">
+</head>
+<body>
+
+<div class="navbar">Admin Control Room</div>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Roll</th>
+    <th>Dept</th>
+    <th>Email</th>
+    <th>Issue</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{row[0]}}</td>
+    <td>{{row[1]}}</td>
+    <td>{{row[2]}}</td>
+    <td>{{row[3]}}</td>
+    <td>{{row[4]}}</td>
+    <td>{{row[5]}}</td>
+    <td>{{row[6]}}</td>
+    <td>
+        {% if row[7] == "Pending" %}
+        <span class="pending">Pending</span>
+        {% else %}
+        <span class="resolved">Resolved</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if row[7] == "Pending" %}
+        <a href="/resolve/{{row[0]}}">Resolve</a>
+        {% else %}
+        ✔
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
